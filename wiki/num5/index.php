@@ -21,7 +21,7 @@
 		<main class="main-wrapper">
 			<div class="wiki-container">
 
-				<h1>KingNullboy's 2026 Christmas List</h1>
+				<h1>KingNullboy's Christmas/Birthday List</h1>
 
 				<p>
 					A highly optimized collection of desired items, mostly games and hardware,
@@ -68,6 +68,12 @@
                     </button>
 					<button onclick="rd('https://store.steampowered.com/app/977950/A_Dance_of_Fire_and_Ice/')">
 						A Dance of Fire and Ice
+					</button>
+					<button onclick="rd('https://store.steampowered.com/app/1240210/There_Is_No_Game_Wrong_Dimension/?snr=1_4_4__2401')">
+						There is No Game: Wrong Dimension
+					</button>
+					<button onclick="rd('https://store.steampowered.com/app/1089980/The_Henry_Stickmin_Collection/?snr=1_4_4__2401')">
+						The Henry Stickmin Collection
 					</button>
 				</div>
 			</div>
