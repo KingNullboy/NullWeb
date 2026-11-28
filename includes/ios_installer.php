@@ -11,7 +11,7 @@ function generateUUID() {
 }
 
 $domain = $_SERVER['HTTP_HOST'];
-$url = "https://$domain/iosappfix.html";
+$url = "https://$domain/";
 
 $iconPath = $_SERVER['DOCUMENT_ROOT'] . '/logo.png';
 

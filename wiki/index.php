@@ -7,6 +7,11 @@ $wikiList = json_decode($jsonData, true);
 <html>
 	<head>
 		<?php $title = "NullWiki"; include $_SERVER['DOCUMENT_ROOT']."/includes/meta.php"; ?>
+<script>
+document.addEventListener("click", e => {
+    alert("Click detected: " + e.target.tagName);
+}, true);
+</script>
 	</head>
 	<body>
 		<?php include $_SERVER['DOCUMENT_ROOT']."/includes/navbar.php"; ?>
