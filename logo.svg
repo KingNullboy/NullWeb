@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="210mm"
-   height="297mm"
-   viewBox="0 0 210 297"
+   width="121.50188mm"
+   height="165.60219mm"
+   viewBox="0 0 121.50188 165.60219"
    version="1.1"
    id="svg1"
    xml:space="preserve"
@@ -25,8 +25,8 @@
      inkscape:document-units="mm"
      showguides="true"
      inkscape:zoom="0.71000982"
-     inkscape:cx="397.1776"
-     inkscape:cy="426.05045"
+     inkscape:cx="230.98272"
+     inkscape:cy="266.89772"
      inkscape:window-width="1920"
      inkscape:window-height="1006"
      inkscape:window-x="0"
@@ -36,22 +36,23 @@
      id="defs1" /><g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1"><path
+     id="layer1"
+     transform="translate(-43.962986,-41.97184)"><path
        style="fill:#ffffff;fill-opacity:0;stroke:#000000;stroke-width:1.86491"
        d="m 79.65267,92.655699 c 0,0 -15.873223,-32.149176 -11.703501,-34.002386 4.169721,-1.853209 20.502886,9.497699 24.323377,9.497699 3.820489,0 8.101704,-15.057327 12.509164,-15.057327 4.40747,0 11.34496,15.057328 15.75228,15.057328 4.40747,0 16.44724,-13.204119 20.15365,-8.802745 3.70642,4.401372 -13.52642,32.793787 -13.52642,32.793787 0,0 -22.25857,-13.617079 -47.50855,0.513644 z"
        id="path2333"
        sodipodi:nodetypes="cssssscc" /><circle
-       style="fill:#ffffff;stroke:#000000;stroke-width:1.32292;stroke-dasharray:none;stroke-opacity:1;fill-opacity:0"
+       style="fill:#ffffff;fill-opacity:0;stroke:#000000;stroke-width:1.32292;stroke-dasharray:none;stroke-opacity:1"
        id="path2336"
        cx="63.909031"
        cy="53.847553"
        r="3.5401504" /><circle
-       style="fill:#ffffff;stroke:#000000;stroke-width:1.32292;stroke-dasharray:none;stroke-opacity:1;fill-opacity:0"
+       style="fill:#ffffff;fill-opacity:0;stroke:#000000;stroke-width:1.32292;stroke-dasharray:none;stroke-opacity:1"
        id="path2336-1"
        cx="104.72829"
        cy="46.17345"
        r="3.5401504" /><circle
-       style="fill:#ffffff;stroke:#000000;stroke-width:1.32292;stroke-dasharray:none;stroke-opacity:1;fill-opacity:0"
+       style="fill:#ffffff;fill-opacity:0;stroke:#000000;stroke-width:1.32292;stroke-dasharray:none;stroke-opacity:1"
        id="path2336-4"
        cx="143.79356"
        cy="53.607933"
