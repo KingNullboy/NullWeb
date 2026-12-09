@@ -1,19 +1,12 @@
-const API = '/api/cookie';
+const API = 'https://api.nullweb.org/cookie';
 
 let currentRevision = 0;
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('uploadSave')
-        .addEventListener('click', uploadSave);
-
-    document.getElementById('downloadSave')
-        .addEventListener('click', downloadSave);
-
-    document.getElementById('createToken')
-        .addEventListener('click', createToken);
-
-    document.getElementById('copyToken')
-        .addEventListener('click', copyToken);
+    document.getElementById('uploadSave')?.addEventListener('click', uploadSave);
+    document.getElementById('downloadSave')?.addEventListener('click', downloadSave);
+    document.getElementById('createToken')?.addEventListener('click', createToken);
+    document.getElementById('copyToken')?.addEventListener('click', copyToken);
 
     initializeCookieCloud();
 });
@@ -35,8 +28,12 @@ async function api(path, options = {}) {
         throw new Error('Authentication required');
     }
 
+    if (response.status === 403) {
+        throw new Error(data.msg || 'Access denied: account banned.');
+    }
+
     if (!response.ok) {
-        const error = new Error(data.error || 'Request failed');
+        const error = new Error(data.msg || data.error || 'Request failed');
         error.status = response.status;
         error.data = data;
         throw error;
@@ -47,6 +44,7 @@ async function api(path, options = {}) {
 
 function message(text, error = false) {
     const element = document.getElementById('cookieMessage');
+    if (!element) return;
     element.textContent = text;
     element.style.color = error ? '#ff4444' : '#44cc88';
 }
@@ -55,11 +53,8 @@ async function initializeCookieCloud() {
     try {
         const user = await api('/me');
 
-        document.getElementById('cookieUsername').textContent =
-            user.username;
-
-        document.getElementById('cookieNickname').textContent =
-            user.nickname || '';
+        document.getElementById('cookieUsername').textContent = user.username;
+        document.getElementById('cookieNickname').textContent = user.nickname || '';
 
         await Promise.all([
             refreshStatus(),
@@ -102,29 +97,29 @@ async function uploadSave() {
     button.disabled = true;
 
     try {
+        const expected = currentRevision;
         const result = await api('/save', {
             method: 'PUT',
             body: JSON.stringify({
                 saveData,
-                expectedRevision: currentRevision
+                expectedRevision: expected
             })
         });
 
-        currentRevision = result.revision;
+        currentRevision = result.revision ?? (expected + 1);
 
-        message(
-            `Save uploaded. Revision ${result.revision}. ` +
-            `${result.originalSize} bytes stored as ` +
-            `${result.compressedSize} compressed bytes.`
-        );
+        const sizeNote = (result.originalSize && result.compressedSize)
+            ? ` ${result.originalSize} bytes stored as ${result.compressedSize} compressed bytes.`
+            : '';
+
+        message(`Save uploaded. Revision ${currentRevision}.${sizeNote}`);
 
         await refreshStatus();
     } catch (err) {
         if (err.status === 409) {
             message(
-                `Revision conflict! Your expected revision was ` +
-                `${err.data.expectedRevision}, but the cloud is at ` +
-                `${err.data.currentRevision}. Refreshing status.`,
+                `Revision conflict! Your expected revision was ${currentRevision}, ` +
+                `but the cloud is at ${err.data.currentRevision}. Refreshing status.`,
                 true
             );
 
@@ -143,12 +138,9 @@ async function downloadSave() {
 
     try {
         const result = await api('/save');
+        const rawSave = result.save_data ?? result.saveData;
 
-        const blob = new Blob(
-            [result.saveData],
-            { type: 'text/plain;charset=utf-8' }
-        );
-
+        const blob = new Blob([rawSave], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
 
@@ -168,25 +160,14 @@ async function downloadSave() {
 
 async function createToken() {
     const name = document.getElementById('tokenName').value.trim();
-
-    if (!name) {
-        return message('Enter a token name.', true);
-    }
+    if (!name) return message('Enter a token name.', true);
 
     const scopes = [];
+    if (document.getElementById('scopeRead')?.checked) scopes.push('save:read');
+    if (document.getElementById('scopeWrite')?.checked) scopes.push('save:write');
+    if (document.getElementById('scopeDelete')?.checked) scopes.push('save:delete');
 
-    if (document.getElementById('scopeRead').checked)
-        scopes.push('save:read');
-
-    if (document.getElementById('scopeWrite').checked)
-        scopes.push('save:write');
-
-    if (document.getElementById('scopeDelete').checked)
-        scopes.push('save:delete');
-
-    if (!scopes.length) {
-        return message('Select at least one permission.', true);
-    }
+    if (!scopes.length) return message('Select at least one permission.', true);
 
     try {
         const result = await api('/tokens', {
@@ -194,11 +175,8 @@ async function createToken() {
             body: JSON.stringify({ name, scopes })
         });
 
-        document.getElementById('tokenValue').textContent =
-            result.token;
-
+        document.getElementById('tokenValue').textContent = result.token;
         document.getElementById('newToken').style.display = 'block';
-
         document.getElementById('tokenName').value = '';
 
         message('Token created. Copy it now; it cannot be retrieved later.');
@@ -211,7 +189,6 @@ async function createToken() {
 
 async function copyToken() {
     const token = document.getElementById('tokenValue').textContent;
-
     try {
         await navigator.clipboard.writeText(token);
         message('Token copied.');
@@ -221,58 +198,65 @@ async function copyToken() {
 }
 
 async function refreshTokens() {
-    const result = await api('/tokens');
     const container = document.getElementById('tokenList');
+    if (!container) return;
 
-    container.replaceChildren();
+    try {
+        const result = await api('/tokens');
+        container.replaceChildren();
 
-    if (!result.tokens.length) {
-        container.textContent = 'No API tokens.';
-        return;
-    }
-
-    for (const token of result.tokens) {
-        const item = document.createElement('div');
-        item.className = 'cookie-token';
-
-        const heading = document.createElement('strong');
-        heading.textContent = token.name;
-
-        const details = document.createElement('p');
-        details.textContent =
-            `Permissions: ${token.scopes.join(', ')} | ` +
-            `Created: ${new Date(token.created_at).toLocaleString()}`;
-
-        const status = document.createElement('p');
-        status.textContent = token.revoked_at
-            ? 'Revoked'
-            : 'Active';
-
-        item.append(heading, details, status);
-
-        if (!token.revoked_at) {
-            const revoke = document.createElement('button');
-            revoke.className = 'headerbtn';
-            revoke.textContent = 'Revoke Token';
-
-            revoke.addEventListener('click', async () => {
-                if (!confirm(`Revoke "${token.name}"?`)) return;
-
-                try {
-                    await api(`/tokens/${encodeURIComponent(token.id)}`, {
-                        method: 'DELETE'
-                    });
-
-                    message('Token revoked.');
-                    await refreshTokens();
-                } catch (err) {
-                    message(err.message, true);
-                }
-            });
-
-            item.append(revoke);
+        if (!result.tokens?.length) {
+            container.textContent = 'No API tokens.';
+            return;
         }
 
-        container.append(item);
+        for (const token of result.tokens) {
+            const item = document.createElement('div');
+            item.className = 'cookie-token';
+
+            const heading = document.createElement('strong');
+            heading.textContent = token.name;
+
+            const details = document.createElement('p');
+            details.textContent =
+                `Permissions: ${token.scopes.join(', ')} | ` +
+                `Created: ${new Date(token.created_at).toLocaleString()}`;
+
+            const status = document.createElement('p');
+            status.textContent = token.revoked_at ? 'Revoked' : 'Active';
+
+            item.append(heading, details, status);
+
+            if (!token.revoked_at) {
+                const revoke = document.createElement('button');
+                revoke.className = 'headerbtn';
+                revoke.textContent = 'Revoke Token';
+
+                revoke.addEventListener('click', async () => {
+                    if (!confirm(`Revoke "${token.name}"?`)) return;
+
+                    try {
+                        await api(`/tokens/${encodeURIComponent(token.id)}`, {
+                            method: 'DELETE'
+                        });
+
+                        message('Token revoked.');
+                        await refreshTokens();
+                    } catch (err) {
+                        message(err.message, true);
+                    }
+                });
+
+                item.append(revoke);
+            }
+
+            container.append(item);
+        }
+    } catch (err) {
+        if (err.status === 404) {
+            container.textContent = 'API tokens not enabled yet.';
+        } else {
+            throw err;
+        }
     }
 }
