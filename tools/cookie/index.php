@@ -55,21 +55,10 @@
             font-size: 0.9rem;
         }
 
-        .cookie-token {
-            padding: 12px;
-            border: 1px solid <?= $border ?>;
-            border-radius: 8px;
-            margin-top: 10px;
-            overflow-wrap: anywhere;
-        }
-
         #cookieMessage {
             margin: 15px 0;
             font-weight: bold;
-        }
-
-        #newToken {
-            display: none;
+            min-height: 1.2em;
         }
 
         #saveData {
@@ -89,14 +78,13 @@
             Cloud synchronization for Cookie Clicker.
         </p>
 
-        <div id="cookieMessage" role="status"></div>
+        <div id="cookieMessage" role="status" aria-live="polite"></div>
 
         <section class="cookie-panel">
             <h2>Account</h2>
             <p>
                 Signed in as <strong id="cookieUsername">Loading...</strong>
             </p>
-            <p class="cookie-muted" id="cookieNickname"></p>
         </section>
 
         <section class="cookie-panel">
@@ -122,11 +110,11 @@
             ></textarea>
 
             <div class="cookie-actions">
-                <button class="headerbtn" id="uploadSave">
+                <button type="button" class="headerbtn" id="uploadSave">
                     Upload Save
                 </button>
 
-                <button class="headerbtn" id="downloadSave">
+                <button type="button" class="headerbtn" id="downloadSave">
                     Download Save
                 </button>
             </div>
@@ -135,64 +123,6 @@
                 Uploading replaces your current cloud save.
                 Revision conflicts are detected automatically.
             </p>
-        </section>
-
-        <section class="cookie-panel">
-            <h2>API Tokens</h2>
-
-            <p class="cookie-muted">
-                API tokens allow external Cookie Cloud clients to access
-                your saves. Each token is only displayed once.
-            </p>
-
-            <label for="tokenName">Token name</label>
-            <input
-                id="tokenName"
-                class="cookie-input"
-                type="text"
-                maxlength="80"
-                placeholder="e.g. Cookie Clicker Browser"
-            >
-
-            <p>Permissions:</p>
-
-            <label>
-                <input type="checkbox" id="scopeRead" checked>
-                Read saves
-            </label>
-            <br>
-
-            <label>
-                <input type="checkbox" id="scopeWrite" checked>
-                Write saves
-            </label>
-            <br>
-
-            <label>
-                <input type="checkbox" id="scopeDelete">
-                Delete saves
-            </label>
-
-            <br><br>
-
-            <button class="headerbtn" id="createToken">
-                Generate API Token
-            </button>
-
-            <div id="newToken" class="cookie-token">
-                <strong>New token — copy it now!</strong>
-                <p id="tokenValue"></p>
-                <button class="headerbtn" id="copyToken">
-                    Copy Token
-                </button>
-            </div>
-
-            <hr>
-
-            <h3>Your Tokens</h3>
-            <div id="tokenList">
-                Loading...
-            </div>
         </section>
     </main>
 

@@ -1,6 +1,6 @@
 <?php
 $fortune_bin = '/usr/games/fortune';
-$custom_path = '/home/kingnullboy/Documents/Coding/NullAPIs/nullweb.fortune';
+$custom_path = '/home/kingnullboy/Documents/Coding/Rust/NullAPIs/nullweb.fortune';
 
 // 1. Read GET parameter if sent via AJAX, otherwise read $_COOKIE
 if (isset($_GET['type']) && $_GET['type'] !== '') {
